@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+*.env
+.studybuddy.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Data files (local only)
+~/.studybuddy_cards.json
+~/.studybuddy_history.json
