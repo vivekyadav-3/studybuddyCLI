@@ -125,11 +125,14 @@ class QuizRunner:
         Returns:
             1 if answered correctly, 0 otherwise.
         """
+        import re
+
         # Build question panel content
         lines = [f"[bold white]{q.question}[/bold white]\n"]
-        for opt in q.options:
-            letter = opt[0].upper()  # e.g. "A"
-            lines.append(f"  [cyan]{letter}[/cyan]. {opt[3:].strip()}")
+        for i, opt in enumerate(q.options):
+            letter = chr(65 + i)  # "A", "B", "C", "D"
+            clean_opt = re.sub(r"^[A-D][\.\)]\s*", "", opt, flags=re.IGNORECASE)
+            lines.append(f"  [cyan]{letter}[/cyan]. {clean_opt}")
 
         body = "\n".join(lines)
 
@@ -157,10 +160,11 @@ class QuizRunner:
         if is_correct:
             console.print(f"\n[bold green]  CORRECT![/bold green]")
         else:
-            correct_opt = next(
-                (o for o in q.options if o.startswith(correct + ".")),
-                correct,
-            )
+            correct_idx = ord(correct) - 65
+            if 0 <= correct_idx < len(q.options):
+                correct_opt = q.options[correct_idx]
+            else:
+                correct_opt = correct
             console.print(
                 f"\n[bold red]  WRONG! The correct answer is [cyan]{correct_opt}[/cyan][/bold red]"
             )

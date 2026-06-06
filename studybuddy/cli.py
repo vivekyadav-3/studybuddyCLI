@@ -316,9 +316,9 @@ def main(
         min=1,
         max=30,
     ),
-    review: Optional[str] = typer.Option(
-        None, "--review", "-r",
-        help='Review saved flashcards. Optionally filter by topic, e.g. --review "Python".',
+    review: bool = typer.Option(
+        False, "--review", "-r",
+        help='Review saved flashcards. Optionally filter by topic, e.g. studybuddy --review "Python".',
     ),
     review_all: bool = typer.Option(
         False, "--review-all",
@@ -376,7 +376,7 @@ def main(
     # --clear
     if clear:
         _print_header()
-        topic_filter = review if review else None
+        topic_filter = topic if topic else None
         removed = StorageManager.clear_cards(topic=topic_filter)
         if topic_filter:
             console.print(f"[green]Cleared {removed} flashcard(s) for topic: [cyan]{topic_filter}[/cyan][/green]")
@@ -385,9 +385,9 @@ def main(
         raise typer.Exit()
 
     # --review / --review-all
-    if review is not None or review_all:
+    if review or review_all:
         _print_header()
-        topic_filter = review if review else None
+        topic_filter = topic if topic else None
         _run_review(topic_filter)
         raise typer.Exit()
 
